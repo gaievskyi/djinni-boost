@@ -1,0 +1,18 @@
+{
+  "name": "djinni-boost",
+  "module": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/index.ts"
+  },
+  "dependencies": {
+    "locate-chrome": "^0.1.1",
+    "puppeteer": "^22.8.1"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
