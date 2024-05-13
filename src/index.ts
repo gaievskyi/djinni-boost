@@ -56,10 +56,11 @@ function timeUntil(milliseconds: number) {
 }
 
 async function boost() {
-  const button = await page.$(
-    "button.nobr.btn.btn-link.pl-0.ps-0.js-open-reactivate-modal-btn"
-  )
-  button?.click()
+  await page.$$eval("button", (els) => {
+    els
+      .find((el) => el.textContent?.trim() === "Improve your search rank")
+      ?.click()
+  })
   const rawText = await page.evaluate(() => {
     const span = Array.from(document.querySelectorAll("span.toggle-help")).find(
       (el) =>
