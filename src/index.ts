@@ -1,5 +1,6 @@
 import puppeteer from "puppeteer"
 // @ts-ignore
+import locateChrome from "locate-chrome"
 
 const options = {
   userAgent:
@@ -14,8 +15,12 @@ const selectors = {
   submit: ".js-send-btn",
 }
 
+const chromePath: string =
+  (await new Promise((resolve) => locateChrome((arg: any) => resolve(arg)))) ||
+  ""
+
 const browser = await puppeteer.launch({
-  headless: false,
+  executablePath: chromePath,
   ignoreDefaultArgs: ["--disable-extensions"],
   args: ["--no-sandbox", "--disable-setuid-sandbox"],
 })
