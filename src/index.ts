@@ -20,6 +20,7 @@ const chromePath: string =
   ""
 
 const browser = await puppeteer.launch({
+  headless: false,
   executablePath: chromePath,
   ignoreDefaultArgs: ["--disable-extensions"],
   args: ["--no-sandbox", "--disable-setuid-sandbox"],
@@ -55,12 +56,12 @@ function timeUntil(milliseconds: number) {
 }
 
 async function boost() {
-  const button = await page.evaluate(() => {
-    const buttons = Array.from(document.querySelectorAll("button"))
-    return buttons.find(
-      (button) => button.textContent === "Improve your search rank"
-    )
-  })
+  await page.waitForSelector(
+    "button.nobr.btn.btn-link.pl-0.ps-0.js-open-reactivate-modal-btn"
+  )
+  const button = await page.$(
+    "button.nobr.btn.btn-link.pl-0.ps-0.js-open-reactivate-modal-btn"
+  )
   button?.click()
   const rawText = await page.evaluate(() => {
     const span = Array.from(document.querySelectorAll("span.toggle-help")).find(
