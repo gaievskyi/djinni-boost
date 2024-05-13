@@ -21,7 +21,8 @@ const chromePath: string =
   ""
 
 const browser = await puppeteer.launch({
-  headless: false,
+  // headless: false,
+  
   executablePath: chromePath,
   ignoreDefaultArgs: ["--disable-extensions"],
   args: ["--no-sandbox", "--disable-setuid-sandbox"],
