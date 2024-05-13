@@ -56,9 +56,6 @@ function timeUntil(milliseconds: number) {
 }
 
 async function boost() {
-  await page.waitForSelector(
-    "button.nobr.btn.btn-link.pl-0.ps-0.js-open-reactivate-modal-btn"
-  )
   const button = await page.$(
     "button.nobr.btn.btn-link.pl-0.ps-0.js-open-reactivate-modal-btn"
   )
