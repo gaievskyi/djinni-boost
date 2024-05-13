@@ -13,6 +13,7 @@ const selectors = {
   email: "#email",
   password: "#password",
   submit: ".js-send-btn",
+  boost: ".nobr.btn.btn-link.pl-0.ps-0.js-open-reactivate-modal-btn",
 }
 
 const chromePath: string =
@@ -20,7 +21,7 @@ const chromePath: string =
   ""
 
 const browser = await puppeteer.launch({
-  // headless: false,
+  headless: false,
   executablePath: chromePath,
   ignoreDefaultArgs: ["--disable-extensions"],
   args: ["--no-sandbox", "--disable-setuid-sandbox"],
@@ -56,10 +57,7 @@ function timeUntil(milliseconds: number) {
 }
 
 async function boost() {
-  const btn = await page.waitForSelector(
-    ".nobr.btn.btn-link.pl-0.ps-0.js-open-reactivate-modal-btn"
-  )
-  btn?.click()
+  await page.click(selectors.boost)
   const rawText = await page.evaluate(() => {
     const span = Array.from(document.querySelectorAll("span.toggle-help")).find(
       (el) =>
