@@ -1,6 +1,5 @@
 import puppeteer from "puppeteer"
 // @ts-ignore
-import locateChrome from "locate-chrome"
 
 const options = {
   userAgent:
@@ -15,12 +14,8 @@ const selectors = {
   submit: ".js-send-btn",
 }
 
-const chromePath: string =
-  (await new Promise((resolve) => locateChrome((arg: any) => resolve(arg)))) ||
-  ""
-
 const browser = await puppeteer.launch({
-  executablePath: chromePath,
+  headless: false,
   ignoreDefaultArgs: ["--disable-extensions"],
   args: ["--no-sandbox", "--disable-setuid-sandbox"],
 })
@@ -58,7 +53,7 @@ async function boost() {
   const button = await page.evaluate(() => {
     const buttons = Array.from(document.querySelectorAll("button"))
     return buttons.find(
-      (button) => button.textContent === "Boost your search rank"
+      (button) => button.textContent === "Improve your search rank"
     )
   })
   button?.click()
